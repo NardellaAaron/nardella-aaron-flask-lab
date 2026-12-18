@@ -1,0 +1,41 @@
+<h1 class="mb-4">Profilo</h1>
+
+@if (errore()) {
+  <div class="alert alert-danger">{{ errore() }}</div>
+}
+
+@if (profilo(); as p) {
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">{{ p.nome }}</h5>
+      <p class="card-text text-muted">{{ p.ruolo }}</p>
+      <div class="d-flex gap-2 flex-wrap">
+        @for (ling of p.linguaggi; track ling) {
+          <span class="badge text-bg-primary">{{ ling }}</span>
+        }
+      </div>
+    </div>
+  </div>
+} @else if (!errore()) {
+  <p>Caricamento in corso...</p>
+}
+
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">Ricevi un saluto</h5>
+    <div class="input-group">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Inserisci un nome"
+        [ngModel]="nome()"
+        (ngModelChange)="nome.set($event)"
+        (keyup.enter)="inviaSaluto()"
+      />
+      <button class="btn btn-primary" (click)="inviaSaluto()">Saluta</button>
+    </div>
+    @if (saluto()) {
+      <div class="alert alert-success mt-3 mb-0">{{ saluto() }}</div>
+    }
+  </div>
+</div>
